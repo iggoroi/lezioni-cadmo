@@ -1,0 +1,33 @@
+{
+  "nodi": [
+    { "id": "categoria", "titolo": "Categoria", "giorno": 3, "x": 40, "y": 36, "nota": "albero" },
+    { "id": "libro", "titolo": "Libro", "giorno": 1, "x": 300, "y": 36, "nota": "catalogo" },
+    { "id": "editore", "titolo": "Editore", "giorno": 2, "x": 40, "y": 170, "nota": "indirizzo" },
+    { "id": "argomento", "titolo": "Argomento", "giorno": 3, "x": 300, "y": 190, "nota": "ponte" },
+    { "id": "autore", "titolo": "Autore", "giorno": 3, "x": 40, "y": 310, "nota": "" },
+    { "id": "profilo", "titolo": "Profilo", "giorno": 3, "x": 40, "y": 450, "nota": "uno a uno" },
+    { "id": "ponte", "titolo": "LibroAutore", "giorno": 3, "x": 560, "y": 36, "nota": "ruolo" },
+    { "id": "copia", "titolo": "Copia", "giorno": 2, "x": 300, "y": 340, "nota": "condizione" },
+    { "id": "cliente", "titolo": "Cliente", "giorno": 3, "x": 560, "y": 200, "nota": "" },
+    { "id": "tessera", "titolo": "Tessera", "giorno": 3, "x": 560, "y": 340, "nota": "uno a uno" },
+    { "id": "prestito", "titolo": "Prestito", "giorno": 4, "x": 300, "y": 500, "nota": "transazione" },
+    { "id": "prenotazione", "titolo": "Prenotazione", "giorno": 5, "x": 560, "y": 500, "nota": "migrazione" },
+    { "id": "movimento", "titolo": "Movimento", "giorno": 2, "x": 40, "y": 560, "nota": "STI" },
+    { "id": "viste", "titolo": "Viste", "giorno": 5, "x": 780, "y": 170, "nota": "report" }
+  ],
+  "archi": [
+    { "da": "libro", "a": "categoria", "giorno": 3, "etichetta": "molti a uno" },
+    { "da": "libro", "a": "editore", "giorno": 3, "etichetta": "molti a uno" },
+    { "da": "libro", "a": "argomento", "giorno": 3, "etichetta": "molti a molti" },
+    { "da": "ponte", "a": "libro", "giorno": 3, "etichetta": "ponte" },
+    { "da": "ponte", "a": "autore", "giorno": 3, "etichetta": "ponte" },
+    { "da": "profilo", "a": "autore", "giorno": 3, "etichetta": "uno a uno" },
+    { "da": "copia", "a": "libro", "giorno": 2, "etichetta": "molti a uno" },
+    { "da": "tessera", "a": "cliente", "giorno": 3, "etichetta": "uno a uno" },
+    { "da": "prestito", "a": "copia", "giorno": 4, "etichetta": "molti a uno" },
+    { "da": "prestito", "a": "cliente", "giorno": 4, "etichetta": "molti a uno" },
+    { "da": "prenotazione", "a": "copia", "giorno": 5, "etichetta": "molti a uno" },
+    { "da": "movimento", "a": "copia", "giorno": 2, "etichetta": "vendita" },
+    { "da": "viste", "a": "copia", "giorno": 5, "etichetta": "lettura" }
+  ]
+}

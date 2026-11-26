@@ -1,0 +1,262 @@
+{
+  "1": [
+    {
+      "id": "d1q1",
+      "testo": "Nel banco, il prezzo decimal di un libro che tipo TypeScript ha?",
+      "scelte": [
+        "number, perché è un importo",
+        "string, perché il driver restituisce il decimal come testo",
+        "any, così si può sommare senza convertire"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d1q2",
+      "testo": "Che differenza c'è fra any e unknown?",
+      "scelte": [
+        "Nessuna: sono sinonimi",
+        "any si usa senza controlli, unknown va ristretto prima dell'uso",
+        "unknown accetta solo stringhe"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d1q3",
+      "testo": "condizione: 1 | 2 | 3 che valori accetta?",
+      "scelte": [
+        "Qualsiasi number",
+        "Solo i tre letterali 1, 2 e 3",
+        "Solo le stringhe \"1\", \"2\" e \"3\""
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d1q4",
+      "testo": "Una funzione async che restituisce un numero, per il chiamante che tipo ha?",
+      "scelte": [
+        "number",
+        "Promise<number>, finché non si fa await",
+        "void"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d1q5",
+      "testo": "Quando viene eseguito @Column({ type: \"text\" }) su una proprietà?",
+      "scelte": [
+        "A ogni save",
+        "Quando il modulo della classe viene caricato",
+        "Quando la migrazione crea la tabella"
+      ],
+      "giusta": 1
+    }
+  ],
+  "2": [
+    {
+      "id": "d2q1",
+      "testo": "Nel banco di Cadmo, lo schema chi lo crea?",
+      "scelte": [
+        "synchronize: true a ogni avvio",
+        "Le migrazioni, con synchronize spento",
+        "Il seed, che esegue le CREATE TABLE"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d2q2",
+      "testo": "Questo progetto che stile usa?",
+      "scelte": [
+        "Active Record: le entità estendono BaseEntity",
+        "Data Mapper: si passa dal Repository e dall'EntityManager",
+        "SQL puro, TypeORM legge solo le view"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d2q3",
+      "testo": "A che serve il DataSource?",
+      "scelte": [
+        "È una singola query riutilizzabile",
+        "Tiene la connessione, le entità, le migrazioni e si inizializza in modo esplicito",
+        "Sostituisce MySQL quando il container non parte"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d2q4",
+      "testo": "Differenza fra PrimaryGeneratedColumn e PrimaryColumn?",
+      "scelte": [
+        "Nessuna: sono alias",
+        "La prima fa generare il valore, la seconda lo riceve da voi",
+        "PrimaryColumn vale solo per le view"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d2q5",
+      "testo": "Dove si scrive l'esercizio, e chi usa il banco?",
+      "scelte": [
+        "Si modifica apps/server/src e il banco cambia subito",
+        "Si modifica laboratorio/esercizi. Il banco usa il codice di riferimento",
+        "Si incolla l'esercizio in Adminer"
+      ],
+      "giusta": 1
+    }
+  ],
+  "3": [
+    {
+      "id": "d3q1",
+      "testo": "Un libro con archiviato_il valorizzato, in un find normale, che fine fa?",
+      "scelte": [
+        "Viene restituito con un flag",
+        "Non viene restituito, salvo withDeleted",
+        "Viene cancellato fisicamente"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d3q2",
+      "testo": "A che serve VersionColumn?",
+      "scelte": [
+        "Conta quante copie fisiche esistono",
+        "Lock ottimistico: due aggiornamenti concorrenti non si pestano i piedi in silenzio",
+        "È obbligatoria su ogni chiave esterna"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d3q3",
+      "testo": "Un embedded Indirizzo dove finisce?",
+      "scelte": [
+        "In una tabella indirizzo con chiave esterna",
+        "In colonne della tabella che lo incorpora, col prefisso scelto",
+        "In un json obbligatorio"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d3q4",
+      "testo": "Un CHECK sull'anno chi lo fa rispettare?",
+      "scelte": [
+        "Il compilatore TypeScript",
+        "Il database, a ogni scrittura",
+        "Solo il form del banco, se c'è"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d3q5",
+      "testo": "Perché nel decoratore scriviamo type: \"decimal\" anche se in TypeScript il prezzo è string?",
+      "scelte": [
+        "È ridondante, il tipo TypeScript basta",
+        "Il tipo del database non coincide col tipo del linguaggio, e va detto",
+        "decimal in MySQL è un booleano"
+      ],
+      "giusta": 1
+    }
+  ],
+  "4": [
+    {
+      "id": "d4q1",
+      "testo": "In un many-to-one, dov'è la chiave esterna?",
+      "scelte": [
+        "Sul lato one-to-many",
+        "Sul lato che ha JoinColumn, quello owner",
+        "Sempre in una terza tabella"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d4q2",
+      "testo": "Il ruolo dell'autore (scritto, curato, tradotto) dove sta?",
+      "scelte": [
+        "In una JoinTable anonima, che non può avere altre colonne",
+        "In un'entità ponte, LibroAutore",
+        "Come enum sulla tabella autore"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d4q3",
+      "testo": "La categoria di Cadmo che strategia di albero usa?",
+      "scelte": [
+        "closure-table",
+        "nested-set",
+        "materialized-path"
+      ],
+      "giusta": 0
+    },
+    {
+      "id": "d4q4",
+      "testo": "eager: true sull'editore del libro che effetto ha?",
+      "scelte": [
+        "L'editore si carica solo se lo chiedete nelle relations",
+        "Ogni lettura del libro porta anche l'editore",
+        "Impedisce di salvare il libro senza editore, nient'altro"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d4q5",
+      "testo": "Il problema N+1 è:",
+      "scelte": [
+        "Una transazione che dura troppo",
+        "Una query per il padre e poi una query per ogni figlio",
+        "Un indice mancante su una colonna booleana"
+      ],
+      "giusta": 1
+    }
+  ],
+  "5": [
+    {
+      "id": "d5q1",
+      "testo": "Un update fatto col QueryBuilder, di default, chiama i listener?",
+      "scelte": [
+        "Sì, sempre",
+        "No. Vanno chiesti con callListeners, e anche così non passano dall'entità caricata",
+        "Solo se c'è un subscriber"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d5q2",
+      "testo": "lock: { mode: \"pessimistic_write\" } su MySQL diventa:",
+      "scelte": [
+        "Un advisory lock di sessione",
+        "SELECT ... FOR UPDATE",
+        "Un CHECK"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d5q3",
+      "testo": "Dopo startTransaction, che obbligo ha il QueryRunner?",
+      "scelte": [
+        "Nessuno: si chiude da solo allo spegnimento del processo",
+        "Va rilasciato con release, anche se è andata male",
+        "Va tenuto aperto per il cache"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d5q4",
+      "testo": "Il subscriber scrive una Traccia usando event.manager. Se il prestito fa rollback:",
+      "scelte": [
+        "La traccia resta, perché è un'altra tabella",
+        "Anche la traccia si annulla, se è stata scritta nello stesso manager",
+        "Il subscriber non può scrivere nel database"
+      ],
+      "giusta": 1
+    },
+    {
+      "id": "d5q5",
+      "testo": "Due prestiti simultanei della stessa copia. Che cosa non basta?",
+      "scelte": [
+        "Leggere se esiste un prestito aperto e, un attimo dopo, inserire, senza lock e senza vincolo",
+        "Un lock sulla copia dentro una transazione",
+        "Un vincolo che rifiuta il secondo intervallo sovrapposto"
+      ],
+      "giusta": 0
+    }
+  ]
+}

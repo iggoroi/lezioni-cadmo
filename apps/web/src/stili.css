@@ -1,0 +1,277 @@
+:root {
+  --carta: #f3ecdf;
+  --carta-2: #e7dcc8;
+  --carta-3: #f7f1e6;
+  --inchiostro: #1a1714;
+  --morbido: #4a433c;
+  --cinabro: #9c2f2f;
+  --cinabro-scuro: #7c2424;
+  --verde: #1f4d3a;
+  --verde-soft: #d7e6df;
+  --codice: #241f1a;
+  --codice-testo: #f3ecdf;
+  --linea: #d9cbb6;
+  --ombra: 0 18px 50px rgba(36, 28, 20, 0.08);
+  --serif: "Source Serif 4", "Palatino Linotype", Palatino, serif;
+  --sans: "Source Sans 3", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  color: var(--inchiostro);
+  background: var(--carta);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--carta); }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--cinabro); outline-offset: 3px; }
+
+.cornice {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.spina {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  background: var(--carta-2);
+  border-right: 1px solid var(--linea);
+  padding: 28px 22px 32px;
+}
+.marchio {
+  font-family: var(--serif);
+  font-size: 32px;
+  line-height: 1;
+  margin: 0;
+}
+.sottotitolo {
+  margin: 4px 0 22px;
+  color: var(--morbido);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+.spina a, .spina button.link {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-decoration: none;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+}
+.spina a.attivo { color: var(--cinabro); }
+.giorno-blocco { margin: 16px 0 8px; }
+.giorno-testa {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--serif);
+  font-size: 18px;
+}
+.lezioni-giorno { margin: 4px 0 0 18px; padding: 0; list-style: none; }
+.lezioni-giorno a { font-size: 15px; color: var(--morbido); }
+.lezioni-giorno a.fatto { color: var(--verde); }
+.lezioni-giorno a.attivo { color: var(--cinabro); }
+.voce-stato { width: 8px; height: 8px; border-radius: 50%; background: var(--linea); flex: none; }
+.fatto .voce-stato, .giorno-testa .fatto { background: var(--verde); }
+.navigazione { display: flex; flex-direction: column; margin-top: 18px; border-top: 1px solid var(--linea); padding-top: 12px; }
+.profilo-spina { margin-top: 22px; font-size: 14px; color: var(--morbido); }
+.principale { min-width: 0; }
+
+.ingresso {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+}
+.ingresso-testo, .ingresso-form {
+  padding: 72px 64px;
+}
+.ingresso-testo { border-right: 1px solid var(--linea); }
+.kicker {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 13px;
+  color: var(--cinabro);
+  margin: 0 0 12px;
+}
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em; }
+h1 { font-size: 72px; line-height: 0.95; margin: 0 0 12px; }
+h2 { font-size: 40px; line-height: 1.1; margin: 0 0 8px; }
+h3 { font-size: 26px; margin: 28px 0 8px; }
+h4 { font-size: 20px; margin: 22px 0 8px; }
+.lede { font-size: 22px; max-width: 36ch; }
+.form { display: flex; flex-direction: column; gap: 12px; max-width: 420px; margin-top: 28px; }
+label { font-size: 14px; color: var(--morbido); }
+input, select {
+  background: var(--carta-3);
+  border: 1px solid var(--linea);
+  border-radius: 2px;
+  padding: 12px 14px;
+}
+.bottone, button.bottone {
+  background: var(--cinabro);
+  color: #fffaf6;
+  border: 0;
+  border-radius: 2px;
+  padding: 12px 18px;
+  width: fit-content;
+}
+.bottone:hover { background: var(--cinabro-scuro); }
+.bottone.secondario, .bottone.verde {
+  background: transparent;
+  color: var(--inchiostro);
+  border: 1px solid var(--linea);
+}
+.bottone.verde { background: var(--verde); color: white; border: 0; }
+.bottone:disabled { opacity: 0.55; cursor: wait; }
+.errore-testo { color: var(--cinabro); margin: 0; }
+.link-docente { margin-top: 48px; font-size: 15px; }
+
+.pagina { padding: 48px 56px 96px; max-width: 980px; }
+.lettura { max-width: 72ch; }
+.meta { color: var(--morbido); margin: 0 0 24px; }
+.obiettivi { padding-left: 18px; }
+.obiettivi li { margin: 4px 0; }
+
+.richiamo {
+  border-left: 3px solid var(--cinabro);
+  background: rgba(156, 47, 47, 0.06);
+  padding: 12px 16px;
+  margin: 18px 0;
+  max-width: 72ch;
+}
+.richiamo.ricorda { border-color: var(--verde); background: var(--verde-soft); }
+.richiamo.database { border-color: #8a6a32; background: #f3ead4; }
+.richiamo strong.etichetta {
+  display: block;
+  font-family: var(--sans);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.snippet, .codice {
+  background: var(--codice);
+  color: var(--codice-testo);
+  border-radius: 6px;
+  margin: 18px 0 28px;
+  box-shadow: var(--ombra);
+  overflow: hidden;
+}
+.snippet-barra, .codice-barra {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  color: #d9cbb6;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.snippet pre, .codice pre {
+  margin: 0;
+  padding: 4px 16px 16px;
+  overflow: auto;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.copia {
+  background: transparent;
+  color: var(--carta);
+  border: 1px solid rgba(243, 236, 223, 0.35);
+  border-radius: 2px;
+  padding: 4px 8px;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.esercizio {
+  border: 1px solid var(--linea);
+  padding: 18px;
+  margin-top: 12px;
+  background: var(--carta-3);
+}
+.esito { white-space: pre-wrap; font-family: var(--mono); font-size: 14px; }
+.esito.ok { color: var(--verde); }
+.esito.ko { color: var(--cinabro); }
+code, .inline-code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: rgba(36, 31, 26, 0.06);
+  padding: 0 4px;
+}
+
+.scaletta { list-style: none; padding: 0; }
+.scaletta li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--inchiostro);
+  color: var(--carta);
+  padding: 10px 14px;
+  border-radius: 2px;
+}
+
+.griglia-libri, .griglia-meta {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 28px;
+}
+.libro-riga {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--linea);
+  text-decoration: none;
+}
+.libro-riga small { color: var(--morbido); }
+.scheda-testa { display: flex; justify-content: space-between; gap: 24px; align-items: end; }
+.copia-riga, .riga {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.pannello {
+  background: var(--carta-3);
+  border: 1px solid var(--linea);
+  padding: 16px;
+}
+.tabella { width: 100%; border-collapse: collapse; }
+.tabella th, .tabella td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.mappa-riga { display: grid; grid-template-columns: 220px 1fr; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+.mappa-riga a { font-family: var(--mono); font-size: 15px; color: var(--cinabro); text-decoration: none; }
+.schema-comandi { display: flex; gap: 8px; margin: 12px 0 18px; }
+.schema-comandi button[aria-pressed="true"] { background: var(--inchiostro); color: var(--carta); }
+.nodo { fill: var(--carta-3); stroke: var(--linea); }
+.nodo.acceso { fill: #fffaf6; stroke: var(--verde); }
+.schema-etichetta { font-family: var(--serif); font-size: 16px; fill: var(--inchiostro); }
+.schema-nota { font-family: var(--sans); font-size: 11px; fill: var(--morbido); }
+.arco { fill: none; stroke: var(--linea); }
+.arco.acceso { stroke: var(--verde); }
+
+@media (max-width: 1100px) {
+  .cornice { grid-template-columns: 240px 1fr; }
+  .ingresso { grid-template-columns: 1fr; }
+  .ingresso-testo { border-right: 0; border-bottom: 1px solid var(--linea); }
+  .pagina, .ingresso-testo, .ingresso-form { padding: 32px 22px 64px; }
+  h1 { font-size: 56px; }
+  .griglia-libri, .griglia-meta, .mappa-riga { grid-template-columns: 1fr; }
+}

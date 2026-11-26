@@ -1,0 +1,21 @@
+{
+  "name": "cadmo-server",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "nodemon --legacy-watch --watch src --ext ts --exec \"ts-node --transpile-only src/index.ts\"",
+    "verifica:soluzioni": "ts-node --transpile-only src/verifiche/cli.ts soluzione tutte"
+  },
+  "dependencies": {
+    "@types/express": "4.17.21",
+    "@types/node": "22.10.2",
+    "express": "4.21.2",
+    "mysql2": "3.11.5",
+    "nodemon": "3.1.9",
+    "reflect-metadata": "0.2.2",
+    "ts-node": "10.9.2",
+    "typeorm": "0.3.31",
+    "typeorm-naming-strategies": "4.1.0",
+    "typescript": "5.9.3"
+  }
+}

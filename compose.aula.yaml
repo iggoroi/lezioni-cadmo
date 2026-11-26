@@ -1,0 +1,18 @@
+# Seconda istanza, quella del docente, su porte diverse.
+#   docker compose -p cadmo-aula -f compose.yaml -f compose.aula.yaml up -d --build
+# Le postazioni puntano qui con AULA_URL=http://<ip-docente>:8090 e CODICE_AULA=aula-its
+services:
+  adminer:
+    ports: !override
+      - "8082:8080"
+  app:
+    ports: !override
+      - "8090:8080"
+    environment:
+      DATABASE_URL: mysql://aula:aula@db:3306/cadmo
+      DOCENTE_PASSWORD: ${DOCENTE_PASSWORD:-cadmo-docente}
+      CODICE_AULA: ${CODICE_AULA:-aula-its}
+      AULA_URL: ""
+      LOG_QUERY: ${LOG_QUERY:-0}
+      PORT: "8080"
+      CADMO_ROOT: /app
